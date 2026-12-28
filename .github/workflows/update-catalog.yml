@@ -1,0 +1,46 @@
+name: Update catalog on release
+
+on:
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to rebuild the catalog from, e.g. v1.10"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-catalog
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Update site/catalog.json from the release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_catalog.py --repo "$REPO" --tag "$TAG" --catalog site/catalog.json
+
+      - name: Commit and push
+        run: |
+          git add -A site
+          if git diff --cached --quiet; then
+            echo "No change to catalog.json / latest.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "catalog: update for ${TAG}"
+          git pull --rebase origin main
+          git push origin HEAD:main

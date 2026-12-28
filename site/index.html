@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>軟體下載 | 洺睿科技 Keeniche</title>
+  <meta name="description" content="洺睿科技軟體下載：選擇軟體，下載最新版本與歷史版本。" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#111D5E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #111d5e;
+      --gold: #c99a39;
+      --gold-dark: #9b6e1d;
+      --ink: #1a1a19;
+      --muted: #4a5574;
+      --bg: #fcfbf7;
+      --surface: #f5f2e9;
+      --line: #e2dacc;
+      --ok: #315c59;
+      --radius: 6px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      background-image:
+        linear-gradient(to right, rgba(17,29,94,.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17,29,94,.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    a { color: var(--navy); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    header.top { background: var(--bg); border-bottom: 1px solid var(--line); }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); }
+    .brand img { height: 44px; width: auto; display: block; }
+    .brand span { font-family: "Space Grotesk", sans-serif; font-weight: 600; letter-spacing: .18em; font-size: 14px; }
+    .top-right { display: flex; align-items: center; gap: 20px; }
+    .top-right a.site { font-size: 14px; color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
+    .top-right a.site:hover { color: var(--navy); border-color: var(--gold); }
+    .lang { display: inline-flex; border: 1px solid var(--gold); border-radius: 999px; overflow: hidden; }
+    .lang button {
+      font: inherit; font-size: 13px; padding: 4px 14px; border: 0; cursor: pointer;
+      background: transparent; color: var(--muted);
+    }
+    .lang button[aria-pressed="true"] { background: var(--gold); color: #fff; font-weight: 600; }
+
+    .hero { padding: 64px 0 40px; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--gold-dark); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 16px; }
+    .eyebrow::before { content: ""; width: 40px; height: 1px; background: var(--gold); }
+    h1 { font-family: "Space Grotesk", "Noto Sans TC", sans-serif; font-weight: 700; color: var(--navy); font-size: clamp(32px, 5vw, 52px); line-height: 1.15; margin: 0 0 16px; }
+    .lead { color: var(--muted); max-width: 640px; margin: 0; font-size: 17px; }
+
+    #status { margin: 0 0 24px; padding: 14px 18px; border: 1px solid var(--line); background: #fff; border-radius: var(--radius); color: var(--muted); }
+    #status[hidden] { display: none; }
+    #status.err { border-color: #b4452f; color: #7a2a1b; background: #fff6f3; }
+
+    .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); margin: 0 0 28px; overflow: hidden; }
+    .card-main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+    .info { padding: 32px; }
+    .info h2 { font-family: "Space Grotesk", "Noto Sans TC", sans-serif; color: var(--navy); font-size: 26px; line-height: 1.25; margin: 0 0 10px; }
+    .chip { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--navy); background: var(--surface); border: 1px solid var(--line); padding: 2px 10px; border-radius: 999px; margin: 0 0 14px; }
+    .info p { margin: 0 0 12px; color: var(--muted); }
+    .info p.note { color: var(--ok); font-weight: 500; }
+
+    .ver { background: var(--navy); color: #fff; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+    .ver .label { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #d9c18a; margin: 0; }
+    .ver .num { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 52px; line-height: 1; margin: 0; }
+    .meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 14px; }
+    .meta dt { color: #aab3d6; }
+    .meta dd { margin: 0; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--gold); color: var(--navy); font: inherit; font-weight: 700; font-size: 16px;
+      padding: 14px 22px; border-radius: var(--radius); text-decoration: none; border: 0; cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn:hover { background: #d8aa4c; }
+    .btn[aria-disabled="true"] { background: rgba(255,255,255,.14); color: #cfd5ee; cursor: not-allowed; }
+    .hash { font-size: 12px; color: #aab3d6; margin: 0; word-break: break-all; }
+    .hash code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; color: #dfe3f5; }
+    .hash button { font: inherit; font-size: 12px; margin-left: 8px; background: transparent; color: #d9c18a; border: 1px solid #5a6498; border-radius: 4px; padding: 1px 8px; cursor: pointer; }
+    .hash button:hover { border-color: var(--gold); }
+
+    .picker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 24px; }
+    .picker[hidden] { display: none; }
+    .picker label { font-weight: 600; color: var(--navy); }
+    .picker select {
+      font: inherit; font-size: 17px; font-weight: 600; color: var(--navy);
+      background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23111d5e' stroke-width='2'/></svg>") no-repeat right 16px center;
+      border: 1px solid var(--gold); border-radius: var(--radius);
+      padding: 10px 44px 10px 16px; min-width: 280px; max-width: 100%;
+      appearance: none; -webkit-appearance: none; cursor: pointer;
+    }
+
+    .versions { border-top: 1px solid var(--line); padding: 8px 32px 24px; }
+    .versions h3 { font-size: 14px; letter-spacing: .08em; color: var(--gold-dark); margin: 20px 0 4px; }
+    .empty { color: var(--muted); margin: 16px 0 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    td.v { font-family: "Space Grotesk", sans-serif; font-weight: 600; white-space: nowrap; }
+    td ul { margin: 0; padding-left: 18px; }
+    .badge { display: inline-block; font-family: "DM Sans", "Noto Sans TC", sans-serif; font-size: 11px; font-weight: 600; background: var(--gold); color: var(--navy); border-radius: 999px; padding: 0 8px; margin-left: 8px; vertical-align: middle; }
+    td.act { white-space: nowrap; }
+    td.act a { font-weight: 600; }
+    td.act button { font: inherit; font-size: 12px; margin-left: 10px; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 8px; cursor: pointer; }
+    td.act button:hover { border-color: var(--gold); color: var(--navy); }
+
+    footer { border-top: 1px solid var(--line); margin-top: 24px; padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+    @media (max-width: 760px) {
+      .card-main { grid-template-columns: 1fr; }
+      .info, .ver { padding: 24px 20px; }
+      .versions { padding: 4px 20px 16px; }
+      .hero { padding: 40px 0 28px; }
+      .top-right a.site { display: none; }
+      .picker select { min-width: 0; width: 100%; }
+      .picker label { width: 100%; }
+      table, thead, tbody, tr, td { display: block; }
+      thead { display: none; }
+      tr { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; margin: 0 0 12px; }
+      td { border: 0; padding: 3px 0; }
+      td:empty { display: none; }
+      td[data-label]::before { content: attr(data-label) "："; color: var(--muted); font-weight: 600; font-family: "DM Sans", "Noto Sans TC", sans-serif; }
+      html[lang="en"] td[data-label]::before { content: attr(data-label) ": "; }
+      td.notes::before { display: block; }
+      td.act { padding-top: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="https://www.keeniche.com" aria-label="Keeniche">
+        <img src="/assets/logo.png" alt="" />
+        <span>KEENICHE</span>
+      </a>
+      <div class="top-right">
+        <a class="site" href="https://www.keeniche.com" data-i18n="site">回到官網</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow" data-i18n="eyebrow">軟體下載</p>
+      <h1 data-i18n="title">軟體下載</h1>
+      <p class="lead" data-i18n="lead">請先選擇軟體，再下載所需版本。下載前請確認版本號。</p>
+    </section>
+
+    <div class="picker" id="picker" hidden>
+      <label for="product" data-i18n="pick">選擇軟體</label>
+      <select id="product"></select>
+    </div>
+
+    <p id="status" role="status" aria-live="polite" data-i18n="loading">載入中…</p>
+    <section id="list" aria-label="Software list"></section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 洺睿科技股份有限公司 Keeniche Technologies Inc.</span>
+      <span><span data-i18n="support">技術支援</span>：<a id="support" href="mailto:sales@keeniche.com">sales@keeniche.com</a></span>
+    </div>
+  </footer>
+
+  <script>
+    window.DL_CONFIG = {
+      // 目前跟網頁放在同一處；日後改放 R2 時，只要改成 "https://files.keeniche.com/catalog.json"
+      catalogUrl: "/catalog.json"
+    };
+
+    var STR = {
+      zh: {
+        site: "回到官網", eyebrow: "Software Downloads", title: "軟體下載",
+        lead: "請先選擇軟體，再下載所需版本。下載前請確認版本號。",
+        pick: "選擇軟體", all: "所有版本", latestTag: "最新", none: "目前尚無已發布的版本。", copysha: "複製 SHA-256",
+        loading: "載入中…", error: "目前無法載入軟體清單，請稍後再試。", empty: "目前沒有可下載的軟體。",
+        latest: "最新版本", date: "發佈日期", size: "檔案大小", platform: "適用系統",
+        download: "下載", soon: "即將發布", notes: "版本說明", history: "歷史版本",
+        version: "版本", sha: "SHA-256", copy: "複製", copied: "已複製", support: "技術支援"
+      },
+      en: {
+        site: "Back to main site", eyebrow: "Software Downloads", title: "Software Downloads",
+        lead: "Choose a software, then download the version you need. Please check the version number before downloading.",
+        pick: "Select software", all: "All versions", latestTag: "Latest", none: "No released versions yet.", copysha: "Copy SHA-256",
+        loading: "Loading…", error: "Unable to load the software list. Please try again later.", empty: "No software is available for download yet.",
+        latest: "Latest version", date: "Released", size: "File size", platform: "Platform",
+        download: "Download", soon: "Coming soon", notes: "Release notes", history: "Previous versions",
+        version: "Version", sha: "SHA-256", copy: "Copy", copied: "Copied", support: "Support"
+      }
+    };
+
+    var lang = "zh";
+    var catalog = null;
+
+    function pickLang() {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q === "en" || q === "zh") return q;
+      try { var s = localStorage.getItem("kdl-lang"); if (s === "en" || s === "zh") return s; } catch (e) {}
+      return "zh";
+    }
+    function tr(k) { return STR[lang][k]; }
+    function loc(v) {
+      if (v == null) return "";
+      if (typeof v === "string") return v;
+      return v[lang] || v.zh || v.en || "";
+    }
+    function locList(v) {
+      if (Array.isArray(v)) return v;
+      if (v && typeof v === "object") { var a = v[lang] || v.zh || v.en; return Array.isArray(a) ? a : []; }
+      return [];
+    }
+    function safeUrl(u) {
+      if (!u || typeof u !== "string") return "";
+      try {
+        var x = new URL(u, location.href);
+        return (x.protocol === "https:" || x.protocol === "http:" && x.hostname === "localhost") ? x.href : "";
+      } catch (e) { return ""; }
+    }
+    function h(tag, attrs) {
+      var el = document.createElement(tag);
+      if (attrs) for (var k in attrs) {
+        if (k === "text") el.textContent = attrs[k];
+        else el.setAttribute(k, attrs[k]);
+      }
+      for (var i = 2; i < arguments.length; i++) {
+        var c = arguments[i];
+        if (c == null || c === false) continue;
+        el.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+      }
+      return el;
+    }
+
+    function applyStatic() {
+      document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+      document.title = (lang === "zh" ? "軟體下載" : "Software Downloads") + " | " + (lang === "zh" ? "洺睿科技 Keeniche" : "Keeniche");
+      document.querySelectorAll("[data-i18n]").forEach(function (n) {
+        var k = n.getAttribute("data-i18n");
+        if (k === "loading" && n.id === "status" && catalog) return;
+        n.textContent = STR[lang][k];
+      });
+      document.querySelectorAll(".lang button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+      });
+    }
+
+    function copyText(text, btn) {
+      function done() { var o = btn.textContent; btn.textContent = tr("copied"); setTimeout(function () { btn.textContent = o; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var ta = h("textarea", { style: "position:fixed;opacity:0" }); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    }
+
+    function renderProduct(p) {
+      var L = p.latest || {};
+      var url = safeUrl(L.url);
+      var ver = L.version ? String(L.version) : "";
+
+      var info = h("div", { "class": "info" },
+        h("h2", { text: loc(p.name) }),
+        p.platform ? h("span", { "class": "chip", text: String(p.platform) }) : null,
+        loc(p.summary) ? h("p", { text: loc(p.summary) }) : null,
+        loc(p.note) ? h("p", { "class": "note", text: loc(p.note) }) : null
+      );
+
+      var meta = h("dl", { "class": "meta" });
+      if (L.date) { meta.appendChild(h("dt", { text: tr("date") })); meta.appendChild(h("dd", { text: String(L.date) })); }
+      if (L.size) { meta.appendChild(h("dt", { text: tr("size") })); meta.appendChild(h("dd", { text: String(L.size) })); }
+      if (p.platform) { meta.appendChild(h("dt", { text: tr("platform") })); meta.appendChild(h("dd", { text: String(p.platform) })); }
+
+      var btn = url
+        ? h("a", { "class": "btn", href: url, download: "", rel: "noopener" }, tr("download") + (ver ? " v" + ver : ""))
+        : h("span", { "class": "btn", "aria-disabled": "true", role: "link" }, tr("soon"));
+
+      var ver_panel = h("div", { "class": "ver" },
+        h("p", { "class": "label", text: tr("latest") }),
+        h("p", { "class": "num", text: ver ? "v" + ver : "—" }),
+        meta.children.length ? meta : null,
+        btn
+      );
+      if (L.sha256) {
+        var cb = h("button", { type: "button", text: tr("copy") });
+        cb.addEventListener("click", function () { copyText(String(L.sha256), cb); });
+        ver_panel.appendChild(h("p", { "class": "hash" }, tr("sha") + ": ", h("code", { text: String(L.sha256) }), cb));
+      }
+
+      var card = h("article", { "class": "card" }, h("div", { "class": "card-main" }, info, ver_panel));
+
+      card.appendChild(renderVersions(p));
+      return card;
+    }
+
+    function allVersions(p) {
+      var out = [];
+      if (p.latest && p.latest.version && safeUrl(p.latest.url)) out.push(p.latest);
+      (Array.isArray(p.history) ? p.history : []).forEach(function (r) {
+        if (r && r.version && safeUrl(r.url)) out.push(r);
+      });
+      return out;
+    }
+
+    function renderVersions(p) {
+      var rows = allVersions(p);
+      var box = h("div", { "class": "versions" }, h("h3", { text: tr("all") + " (" + rows.length + ")" }));
+      if (!rows.length) { box.appendChild(h("p", { "class": "empty", text: tr("none") })); return box; }
+      var tb = h("tbody");
+      rows.forEach(function (r) {
+        var vtd = h("td", { "class": "v", "data-label": tr("version") }, "v" + String(r.version));
+        if (r === p.latest) vtd.appendChild(h("span", { "class": "badge", text: tr("latestTag") }));
+        var ntd = h("td", { "class": "notes", "data-label": tr("notes") });
+        var nl = locList(r.notes);
+        if (nl.length) {
+          var ul = h("ul");
+          nl.forEach(function (n) { ul.appendChild(h("li", { text: String(n) })); });
+          ntd.appendChild(ul);
+        }
+        var act = h("td", { "class": "act" },
+          h("a", { href: safeUrl(r.url), download: "", rel: "noopener" }, tr("download") + " v" + String(r.version)));
+        if (r.sha256) {
+          var cb = h("button", { type: "button", title: "SHA-256: " + String(r.sha256), text: tr("copysha") });
+          cb.addEventListener("click", function () { copyText(String(r.sha256), cb); });
+          act.appendChild(cb);
+        }
+        tb.appendChild(h("tr", null,
+          vtd,
+          h("td", { "data-label": tr("date"), text: r.date ? String(r.date) : "" }),
+          h("td", { "data-label": tr("size"), text: r.size ? String(r.size) : "" }),
+          ntd, act));
+      });
+      box.appendChild(h("table", null,
+        h("thead", null, h("tr", null,
+          h("th", { text: tr("version") }), h("th", { text: tr("date") }), h("th", { text: tr("size") }),
+          h("th", { text: tr("notes") }), h("th", { text: "" }))),
+        tb));
+      return box;
+    }
+
+    var currentId = null;
+
+    function products() { return catalog && Array.isArray(catalog.products) ? catalog.products : []; }
+
+    function initialId() {
+      var ids = products().map(function (p) { return p.id; });
+      var q = new URLSearchParams(location.search).get("p");
+      if (q && ids.indexOf(q) >= 0) return q;
+      if (catalog.default_product && ids.indexOf(catalog.default_product) >= 0) return catalog.default_product;
+      return ids[0];
+    }
+
+    function showProduct() {
+      var list = document.getElementById("list");
+      list.textContent = "";
+      var p = products().filter(function (x) { return x.id === currentId; })[0];
+      if (p) list.appendChild(renderProduct(p));
+    }
+
+    function buildPicker() {
+      var sel = document.getElementById("product");
+      sel.textContent = "";
+      products().forEach(function (p) {
+        var o = h("option", { value: String(p.id), text: loc(p.name) || String(p.id) });
+        sel.appendChild(o);
+      });
+      sel.value = currentId;
+    }
+
+    function render() {
+      applyStatic();
+      var status = document.getElementById("status");
+      var picker = document.getElementById("picker");
+      document.getElementById("list").textContent = "";
+      if (!catalog) return;
+      if (!products().length) {
+        picker.hidden = true;
+        status.hidden = false; status.className = ""; status.textContent = tr("empty"); return;
+      }
+      status.hidden = true;
+      if (currentId === null) currentId = initialId();
+      picker.hidden = false;
+      buildPicker();
+      showProduct();
+      var sup = document.getElementById("support");
+      if (catalog.support_email && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(catalog.support_email)) {
+        sup.textContent = catalog.support_email; sup.href = "mailto:" + catalog.support_email;
+      }
+    }
+
+    document.getElementById("product").addEventListener("change", function () {
+      currentId = this.value;
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set("p", currentId);
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      } catch (e) {}
+      showProduct();
+    });
+
+    function setLang(l) {
+      lang = l;
+      try { localStorage.setItem("kdl-lang", l); } catch (e) {}
+      render();
+    }
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+    });
+
+    lang = pickLang();
+    applyStatic();
+    fetch(window.DL_CONFIG.catalogUrl, { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { catalog = j; render(); })
+      .catch(function () {
+        var s = document.getElementById("status");
+        s.hidden = false; s.className = "err"; s.removeAttribute("data-i18n"); s.textContent = tr("error");
+      });
+  </script>
+</body>
+</html>

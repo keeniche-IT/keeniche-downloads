@@ -1,0 +1,36 @@
+{
+  "support_email": "sales@keeniche.com",
+  "default_product": "k-pilot",
+  "products": [
+    {
+      "id": "k-pilot",
+      "name": {
+        "zh": "K-Pilot",
+        "en": "K-Pilot"
+      },
+      "summary": {
+        "zh": "公司自主開發的馬達調試桌面應用程式。",
+        "en": "In-house desktop application for motor tuning."
+      },
+      "platform": "Windows",
+      "note": {
+        "zh": "免安裝：下載後自行解壓縮即可使用。",
+        "en": "No installer: download, then unzip to run."
+      },
+      "filename_template": "K_Pilot_v{version}.zip",
+      "download_base": "https://dl.keeniche.com/k-pilot/",
+      "latest": {
+        "version": "1.1.5",
+        "date": "",
+        "size": "",
+        "sha256": "",
+        "url": "",
+        "notes": {
+          "zh": [],
+          "en": []
+        }
+      },
+      "history": []
+    }
+  ]
+}

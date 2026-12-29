@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Update site/catalog.json from a published GitHub Release.
 
-Run by .github/workflows/update-catalog.yml when a Release is published or
-edited. It reads the release (tag, notes, zip asset), downloads the zip to
+Run by .github/workflows/update-catalog.yml when a Release is published,
+edited or deleted. On delete (--remove) the version is taken out of the catalog.
+On publish/edit it reads the release (tag, notes, zip asset), downloads the zip to
 compute SHA-256 and size, then merges the version into the catalog:
 the highest version becomes "latest", all others go to "history".
 
@@ -142,11 +143,55 @@ def merge(product, entry):
     product["history"] = entries[1:]
 
 
+def remove_version(product, tag, ver):
+    """Drop the entry for this tag/version; the next highest becomes latest."""
+    latest = product.get("latest") or {}
+    entries = []
+    if latest.get("version") and latest.get("url"):
+        entries.append(latest)
+    entries += [e for e in product.get("history", []) if e.get("version") and e.get("url")]
+    keep = [e for e in entries if e.get("tag") != tag and e["version"] != ver]
+    if len(keep) == len(entries):
+        return False, "version %s is not in the catalog" % ver
+    if not keep:
+        return None, "refusing to remove the only remaining version %s (publish a new release first)" % ver
+    keep.sort(key=lambda e: vkey(e["version"]), reverse=True)
+    product["latest"] = keep[0]
+    product["history"] = keep[1:]
+    return True, "removed %s; latest is now %s" % (ver, keep[0]["version"])
+
+
+def write_outputs(catalog, product, catalog_path):
+    """Write catalog.json and <product>/latest.json; return True if anything changed."""
+    top = product["latest"]
+    flat = json.dumps({
+        "version": top["version"],
+        "filename": top.get("filename") or os.path.basename(top["url"]),
+        "download_url": top["url"],
+    }, ensure_ascii=False, indent=2) + "\n"
+    flat_path = os.path.join(os.path.dirname(os.path.abspath(catalog_path)), product["id"], "latest.json")
+    out = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
+    changed = False
+    for path, text in ((catalog_path, out), (flat_path, flat)):
+        try:
+            with open(path, encoding="utf-8") as f:
+                old = f.read()
+        except FileNotFoundError:
+            old = None
+        if old != text:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+            changed = True
+    return changed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=os.environ.get("REPO", ""))
     ap.add_argument("--tag", required=True)
     ap.add_argument("--catalog", default="site/catalog.json")
+    ap.add_argument("--remove", action="store_true", help="remove this tag from the catalog (release deleted)")
     ap.add_argument("--release-json", help="test only: read release JSON from file")
     args = ap.parse_args()
     token = os.environ.get("GITHUB_TOKEN")
@@ -158,6 +203,18 @@ def main():
         return 0
     pid, ver = m.group("pid"), m.group("ver")
 
+    with open(args.catalog, encoding="utf-8") as f:
+        catalog = json.load(f)
+    product = pick_product(catalog, pid)
+
+    if args.remove:
+        ok, msg = remove_version(product, args.tag, ver)
+        log(msg)
+        if not ok:
+            return 0
+        write_outputs(catalog, product, args.catalog)
+        return 0
+
     if args.release_json:
         with open(args.release_json, encoding="utf-8") as f:
             rel = json.load(f)
@@ -166,10 +223,6 @@ def main():
     if rel.get("draft") or rel.get("prerelease"):
         log("Release is a draft or pre-release. Nothing to do.")
         return 0
-
-    with open(args.catalog, encoding="utf-8") as f:
-        catalog = json.load(f)
-    product = pick_product(catalog, pid)
 
     assets = rel.get("assets", [])
     template = product.get("filename_template")
@@ -210,28 +263,7 @@ def main():
     }
     merge(product, entry)
 
-    # flat file for desktop update checks: <site>/<product-id>/latest.json
-    top = product["latest"]
-    flat = json.dumps({
-        "version": top["version"],
-        "filename": top.get("filename") or os.path.basename(top["url"]),
-        "download_url": top["url"],
-    }, ensure_ascii=False, indent=2) + "\n"
-    flat_path = os.path.join(os.path.dirname(os.path.abspath(args.catalog)), product["id"], "latest.json")
-
-    out = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
-    changed = False
-    for path, text in ((args.catalog, out), (flat_path, flat)):
-        try:
-            with open(path, encoding="utf-8") as f:
-                old = f.read()
-        except FileNotFoundError:
-            old = None
-        if old != text:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(text)
-            changed = True
+    changed = write_outputs(catalog, product, args.catalog)
     if not changed:
         log("catalog.json and latest.json already up to date.")
         return 0

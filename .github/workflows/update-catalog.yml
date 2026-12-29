@@ -2,12 +2,16 @@ name: Update catalog on release
 
 on:
   release:
-    types: [published, edited]
+    types: [published, edited, deleted]
   workflow_dispatch:
     inputs:
       tag:
         description: "Release tag to rebuild the catalog from, e.g. v1.10"
         required: true
+      remove:
+        description: "Tick to REMOVE this tag from the catalog instead of adding it"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -22,6 +26,7 @@ jobs:
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
       REPO: ${{ github.repository }}
+      REMOVE: ${{ (github.event.action == 'deleted' || inputs.remove == true) && 'yes' || 'no' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,7 +35,12 @@ jobs:
       - name: Update site/catalog.json from the release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/update_catalog.py --repo "$REPO" --tag "$TAG" --catalog site/catalog.json
+        run: |
+          if [ "$REMOVE" = "yes" ]; then
+            python3 scripts/update_catalog.py --repo "$REPO" --tag "$TAG" --catalog site/catalog.json --remove
+          else
+            python3 scripts/update_catalog.py --repo "$REPO" --tag "$TAG" --catalog site/catalog.json
+          fi
 
       - name: Commit and push
         run: |
@@ -41,6 +51,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "catalog: update for ${TAG}"
+          git commit -m "catalog: update for ${TAG} (remove=${REMOVE})"
           git pull --rebase origin main
           git push origin HEAD:main

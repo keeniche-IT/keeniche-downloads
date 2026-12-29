@@ -20,20 +20,37 @@
       "filename_template": "K_Pilot_v{version}.zip",
       "download_base": "https://dl.keeniche.com/k-pilot/",
       "latest": {
-        "version": "1.1.6",
-        "tag": "v1.1.6",
-        "filename": "K_Pilot_v1.1.6.zip",
+        "version": "1.1.7",
+        "tag": "v1.1.7",
+        "filename": "K_Pilot_v1.1.7.zip",
         "date": "2026-12-29",
-        "size": "61.55 MB",
-        "sha256": "a526948d56275605804bf1f228b76f8cf5ae81f27dd58c47cb8869d60b168349",
-        "url": "https://dl.keeniche.com/k-pilot/K_Pilot_v1.1.6.zip",
+        "size": "61.54 MB",
+        "sha256": "804dc749d41ff2d0dac9ee6db59163a50d7cda8c4570a9289f05236b10328911",
+        "url": "https://dl.keeniche.com/k-pilot/K_Pilot_v1.1.7.zip",
         "notes": {
           "zh": [
-            "Script 功能新增迴圈和變數操作能力."
+            "更新 \"Check update\" 功能."
+          ],
+          "en": [
+            "Update the \"Check update\" feature."
           ]
         }
       },
       "history": [
+        {
+          "version": "1.1.6",
+          "tag": "v1.1.6",
+          "filename": "K_Pilot_v1.1.6.zip",
+          "date": "2026-12-29",
+          "size": "61.55 MB",
+          "sha256": "a526948d56275605804bf1f228b76f8cf5ae81f27dd58c47cb8869d60b168349",
+          "url": "https://dl.keeniche.com/k-pilot/K_Pilot_v1.1.6.zip",
+          "notes": {
+            "zh": [
+              "Script 功能新增迴圈和變數操作能力."
+            ]
+          }
+        },
         {
           "version": "1.1.5",
           "tag": "v1.1.5",
